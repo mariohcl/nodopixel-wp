@@ -4531,3 +4531,8 @@ mark.np-pending { padding: 1px 6px; border-radius: 4px; background: rgba(248, 19
   .np-form.submitting::after,
   .np-form.is-sending::after { animation: none; background-size: 100% 4px, 100% 4px; background-position: 0 0, 0 0; }
 }
+
+/* Footer: los textos alineados con los bordes de la marca gigante "NodoPixel"
+   (el borde exacto de las letras lo ajusta main.js) */
+.np-footer__top,
+.np-footer__bottom { padding-left: 0; padding-right: 0; }

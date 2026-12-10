@@ -434,6 +434,18 @@
     brandEl.style.fontSize = fs.toFixed(2) + 'px';
     // alto de mayúsculas ≈ 0.72em; el texto arranca ~0.04em bajo el borde (line-height .8)
     brandBox.style.height = (fs * (0.04 + 0.72 * BURIED)).toFixed(1) + 'px';
+    alignFooter(fs);
+  }
+
+  /* Los textos del footer se alinean con el borde visible de las letras (la "N" y la "l"),
+     no con la caja del texto. La tinta de "NodoPixel" (Zalando Sans 700/400, tracking -.06em)
+     empieza 0.062em a la derecha de la caja y termina 0.014em antes (medido en pantalla). */
+  var footRows = document.querySelectorAll('.np-footer__top, .np-footer__bottom');
+  function alignFooter(fs) {
+    footRows.forEach(function (row) {
+      row.style.paddingLeft  = (fs * 0.062).toFixed(1) + 'px';
+      row.style.paddingRight = (fs * 0.014).toFixed(1) + 'px';
+    });
   }
   fitBrand();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBrand);
