@@ -92,7 +92,8 @@ function np_admin_page() {
 
 		<h2>Pasos finales</h2>
 		<ol style="max-width:760px">
-			<li><strong>Correo de contacto:</strong> Páginas → Inicio → pestaña <em>Ajustes generales</em>. Ahí llegan los mensajes del formulario.</li>
+			<li><strong>Correo público:</strong> Páginas → Inicio → pestaña <em>Ajustes generales</em>. Es el que se muestra en el sitio y en los datos para Google.</li>
+			<li><strong>Destinatario de las consultas:</strong> Contacto → Contacto NodoPixel → pestaña <em>Correo</em> → <em>Para</em>. Es independiente del correo público.</li>
 			<li><strong>SMTP2GO:</strong> Ajustes → SMTP2GO → pega tu API key y usa un remitente verificado de nodopixel.cl.</li>
 			<li><strong>Cloudflare Turnstile:</strong> Contacto → Integración → Cloudflare Turnstile → pega la clave del sitio y la secreta (crea el widget en modo <em>Invisible</em> en Cloudflare).</li>
 			<li><strong>Políticas:</strong> completa lo resaltado en amarillo en Privacidad y Cookies (razón social, RUT, correo, hosting y proveedor de correo).</li>

@@ -19,14 +19,10 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 }, 30 );
 
-/* El correo llega a la dirección de "Ajustes generales" (si está completa) */
-add_filter( 'wpcf7_mail_components', function ( $components, $form, $mail ) {
-	$to = sanitize_email( np_get( 'gen_correo' ) );
-	if ( $to && 'mail' === $mail->name() && (int) $form->id() === (int) get_option( 'np_cf7_form' ) ) {
-		$components['recipient'] = $to;
-	}
-	return $components;
-}, 10, 3 );
+/*
+ * Destinatario de las consultas: lo define solo Contact Form 7 (Contacto → Correo → Para).
+ * El correo público de Inicio → Ajustes generales (gen_correo) es independiente y no lo reemplaza.
+ */
 
 /** Plantilla del formulario (mismo marcado del prototipo → mismos estilos). */
 function np_cf7_template() {

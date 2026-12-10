@@ -39,11 +39,12 @@ En **Apariencia → NodoPixel** se ve el estado de la instalación y hay un bot�
 
 ## Pasos finales
 
-1. **Correo de contacto:** Páginas → Inicio → pestaña *Ajustes generales*.
-2. **SMTP2GO:** Ajustes → SMTP2GO → API key y remitente verificado de nodopixel.cl.
-3. **Cloudflare Turnstile:** Contacto → Integración → Cloudflare Turnstile, con las claves de un widget en modo *Invisible*.
-4. **Políticas:** completar lo resaltado en amarillo en Privacidad y Cookies (razón social, RUT, correo, hosting y proveedor de correo).
-5. **Google:** enviar `/wp-sitemap.xml` en Search Console.
+1. **Correo público:** Páginas → Inicio → pestaña *Ajustes generales*. Se muestra en el sitio y en los datos estructurados.
+2. **Destinatario de las consultas:** Contacto → Contacto NodoPixel → pestaña *Correo* → *Para*. Es independiente del correo público (al crearse, el formulario usa el correo del administrador de WordPress).
+3. **SMTP2GO:** Ajustes → SMTP2GO → API key y remitente verificado de nodopixel.cl.
+4. **Cloudflare Turnstile:** Contacto → Integración → Cloudflare Turnstile, con las claves de un widget en modo *Invisible*.
+5. **Políticas:** completar lo resaltado en amarillo en Privacidad y Cookies (razón social, RUT, correo, hosting y proveedor de correo).
+6. **Google:** enviar `/wp-sitemap.xml` en Search Console.
 
 ## Actualizaciones
 

@@ -154,7 +154,7 @@ add_action( 'acf/init', function () {
 
 	$f[] = np_tab( 'Ajustes generales' );
 	$f[] = np_msg( 'gen', 'Estos datos se usan en <strong>todo el sitio</strong>: menú, footer, página de contacto y datos para Google.' );
-	$f[] = np_f( 'gen_correo', 'Correo de contacto', 'email', array( 'wrapper' => array( 'width' => 50 ), 'instructions' => 'Aquí llegan los mensajes del formulario. Se muestra protegido contra robots.' ) );
+	$f[] = np_f( 'gen_correo', 'Correo de contacto', 'email', array( 'wrapper' => array( 'width' => 50 ), 'instructions' => 'Correo público: se muestra en el sitio (protegido contra robots) y en los datos para Google. Las consultas del formulario llegan a la dirección de Contacto → Contacto NodoPixel → Correo → Para.' ) );
 	$f[] = np_f( 'gen_telefono', 'Teléfono (se muestra en el menú y en Contacto)', 'text', array( 'wrapper' => array( 'width' => 50 ) ) );
 	$f[] = np_f( 'gen_whatsapp', 'WhatsApp (con código de país)', 'text', array( 'wrapper' => array( 'width' => 50 ) ) );
 	$f[] = np_f( 'gen_footer_texto', 'Texto del footer', 'textarea', array( 'instructions' => 'Usa **dos asteriscos** para destacar en negrita.' ) );
