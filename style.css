@@ -1,0 +1,15 @@
+/*
+Theme Name: NodoPixel
+Theme URI: https://nodopixel.cl
+Author: NodoPixel
+Author URI: https://nodopixel.cl
+Description: Tema a medida de NodoPixel (diseño y desarrollo web en Chile). Al activarlo crea las páginas, importa las imágenes y el video a la biblioteca de medios (con texto alternativo), arma los menús y deja listo el formulario de Contact Form 7. Contenido editable con ACF (versión gratuita). SEO incluido: metadatos, Open Graph, datos estructurados y sitemap.
+Version: 1.1.0
+Requires at least: 7.0
+Tested up to: 7.2
+Requires PHP: 8.1
+License: Todos los derechos reservados
+Text Domain: nodopixel
+*/
+
+/* Los estilos del sitio están en assets/css/main.css (se cargan desde functions.php). */
