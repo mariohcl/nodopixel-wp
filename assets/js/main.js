@@ -1487,7 +1487,7 @@
   var finalSize = parseFloat(getComputedStyle(line)[prop]) || 80;   // tamaño final (CSS), con espacio para el logo
 
   function far() {
-    return vertical ? Math.round(window.innerHeight * .2) : Math.round(Math.min(window.innerWidth * .26, 380));
+    return vertical ? Math.round(window.innerHeight * .16) : Math.round(Math.min(window.innerWidth * .26, 380));
   }
 
   // Pixeles que salen del logo y quedan flotando alrededor de la frase
@@ -1500,7 +1500,7 @@
     // móvil: en la fila del logo, a sus costados (las frases van arriba y abajo)
     var rx = vertical ? side * (.2 + Math.random() * .24)
            : near ? (Math.random() - .5) * .05 : side * (.37 + Math.random() * .1);
-    var ry = vertical ? (Math.random() * 2 - 1) * 34
+    var ry = vertical ? (Math.random() * 2 - 1) * 16
            : near ? (k % 2 ? -1 : 1) * (55 + Math.random() * 20) : (Math.random() * 2 - 1) * 105;
     el.style.setProperty('--s', (5 + Math.round(Math.random() * 11)) + 'px');
     el.style.setProperty('--c', COLORS[k % COLORS.length]);
@@ -1800,13 +1800,20 @@
     elTime.textContent = '0';
     var record = score > best;
     if (record) { best = score; elBest.textContent = best; try { localStorage.setItem('np-404-best', best); } catch (e) {} }
+    var px = score === 1 ? '1 píxel' : score + ' píxeles';
     var text;
-    if (score === 0) text = 'Los píxeles ganaron esta vez.';
-    else if (score < 12) text = score + ' píxeles. Calentando la mano.';
-    else if (score < 25) text = score + ' píxeles. Buen pulso: casi encuentras la página.';
-    else text = score + ' píxeles. Ojo de diseñador. ¿Conversamos?';
-    if (record && score > 0) text += ' Nuevo récord.';
+    if (score === 0) text = 'No atrapaste ninguno. Esta vez los píxeles fueron más rápidos.';
+    else if (score < 12) text = px + '. Vas calentando la mano.';
+    else if (score < 25) text = px + '. ¡Buen pulso!';
+    else if (score < 40) text = px + '. ¡Tienes ojo de diseñador!';
+    else text = px + '. ¡Nadie atrapa píxeles como tú!';
     msg.textContent = text;
+    if (record && score > 0) {
+      var rec = document.createElement('span');
+      rec.className = 'np-404__rec';
+      rec.textContent = 'Nuevo récord';
+      msg.insertBefore(rec, msg.firstChild);
+    }
     play.textContent = 'Jugar otra vez';
     overlay.classList.remove('is-hidden');
     draw(performance.now());

@@ -4536,3 +4536,59 @@ mark.np-pending { padding: 1px 6px; border-radius: 4px; background: rgba(248, 19
    (el borde exacto de las letras lo ajusta main.js) */
 .np-footer__top,
 .np-footer__bottom { padding-left: 0; padding-right: 0; }
+
+/* =========================================================
+   AJUSTES MÓVIL (v6): menú, 404, "Por qué existe" y "Quién está detrás"
+   ========================================================= */
+
+/* 404: el récord va como etiqueta arriba del mensaje */
+.np-404__rec {
+  display: block;
+  width: max-content;
+  margin: 0 auto 12px;
+  padding: 5px 12px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: var(--fw-ui);
+  letter-spacing: var(--ls-ui);
+  color: var(--np-navy);
+  background: linear-gradient(90deg, var(--np-amber), var(--np-coral), var(--np-magenta));
+}
+
+@media (max-width: 767px) {
+  /* Menú: letras más chicas y cada enlace con toda la fila tocable */
+  .np-menu__links li { display: block; }
+  .np-menu__link {
+    display: flex;
+    width: 100%;
+    padding: 8px 0;
+    font-size: min(9vw, 40px);
+    line-height: 1.05;
+  }
+  .np-menu__n { padding-top: .4em; }
+  .np-menu__side { gap: 20px; }
+  .np-menu__big { font-size: 22px; }
+
+  /* Por qué existe: todo cabe bajo el header y cada frase en una línea */
+  .np-gap__stage {
+    padding-top: calc(var(--np-header-h) + 24px);
+    padding-bottom: 40px;
+  }
+  .np-gap__lead { margin: 14px 0 34px; font-size: 18px; }
+  .np-gap__word { white-space: nowrap; font-size: min(9.6vw, calc((100vw - 40px) / 10.8)); }
+  .np-gap__line { height: 96px; }
+  .np-gap__text { margin-top: 34px; font-size: 16px; }
+
+  /* Quién está detrás: las dos rutas una debajo de la otra */
+  .np-direct__map { grid-template-columns: 1fr; gap: 0; padding: 24px 20px; }
+  .np-route--long { padding-bottom: 26px; margin-bottom: 26px; border-bottom: 1px solid rgba(255, 247, 238, .1); }
+  .np-route__label { font-size: 16px; }
+  /* lo habitual: las manos por las que pasa el mensaje, en vertical y compacto */
+  .np-route--long .np-node { height: 32px; padding: 0 12px; font-size: 13px; white-space: nowrap; }
+  .np-route--long .np-link { height: 12px; margin-left: 18px; }
+  /* con NodoPixel: vertical, más aire */
+  .np-route--direct .np-link { height: 44px; }
+  .np-route__notes { margin-top: 26px; gap: 20px; }
+  .np-route__notes h3 { font-size: 17px; }
+  .np-route__notes p { font-size: 15px; }
+}
